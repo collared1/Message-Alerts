@@ -108,12 +108,12 @@ auto buildMessagesButton(auto size, auto iconSize) {
   notificationIcon->addChild(messagesLabel);
   messagesButton->addChild(notificationIcon);
 
-  NewMessagesEvent()
-      .listen([&messagesLabel]() {
+  messagesButton->addEventListener(
+      NewMessagesEvent(), [messagesButton, messagesLabel, notificationIcon]() {
         messagesLabel->setText(
             newMessages > 9 ? "9+" : fmt::format("{}", newMessages));
-      })
-      .leak();
+        notificationIcon->setVisible(newMessages > 0);
+      });
 
   return messagesButton;
 }
