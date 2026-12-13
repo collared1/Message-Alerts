@@ -26,5 +26,17 @@
 	],
 	"issues": {
 		"info": "DM c0llared_ on discord."
+	},
+	"settings": {
+		"rate-limit": {
+			"name": "Rate Limit",
+			"type": "int",
+			"default": 15,
+			"min": 15,
+			"max": 120,
+			"control": {
+				"slider": true
+			}
+		}
 	}
 }

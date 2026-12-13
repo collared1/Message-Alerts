@@ -31,7 +31,7 @@ $execute {
     auto waitTime = 0;
     while (true) {
       co_await arc::sleep(asp::Duration::fromSecs(waitTime));
-      waitTime = 15;
+      waitTime = Mod::get()->getSettingValue<int64_t>("rate-limit");
       if (GJAccountManagerContents->m_accountID == 0) {
         continue;
       }
