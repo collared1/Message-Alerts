@@ -9,7 +9,7 @@
 	"id": "collared.message-alerts",
 	"name": "Message Alerts",
 	"version": "v1.0.0-alpha.1",
-	"developer": "collared",
+	"developer": "collared1",
 	"description": "A mod that alerts you for unread messages",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"

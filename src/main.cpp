@@ -1,5 +1,6 @@
 #include "Geode/ui/Label.hpp"
 #include <Geode/Geode.hpp>
+#include <arc/future/Future.hpp>
 #include <asp/time/Duration.hpp>
 
 using namespace geode::prelude;
@@ -17,6 +18,10 @@ using namespace geode::prelude;
 #include <arc/time/Sleep.hpp>
 
 int newMessages = 0;
+
+struct NewMessagesEvent : Event<NewMessagesEvent, void()> {
+  using Event::Event;
+};
 
 $execute {
   auto startRequestLoop = async::spawn([]() -> arc::Future<> {
@@ -63,6 +68,7 @@ $execute {
           auto messageCount = numFromString<int>(parts[i + 1]).unwrapOr(0);
           geode::log::info("New messages: {}", messageCount);
           newMessages = messageCount;
+          NewMessagesEvent().send();
         }
       }
     }
@@ -101,6 +107,13 @@ auto buildMessagesButton(auto size, auto iconSize) {
 
   notificationIcon->addChild(messagesLabel);
   messagesButton->addChild(notificationIcon);
+
+  NewMessagesEvent()
+      .listen([&messagesLabel]() {
+        messagesLabel->setText(
+            newMessages > 9 ? "9+" : fmt::format("{}", newMessages));
+      })
+      .leak();
 
   return messagesButton;
 }
