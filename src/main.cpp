@@ -106,11 +106,12 @@ static auto buildMessagesButton(CircleBaseSize size, double iconSize) {
   notificationIcon->addChild(messagesLabel);
   messagesButton->addChild(notificationIcon);
 
-  messagesButton->addEventListener(NewMessagesEvent(), [=]() {
-    messagesLabel->setText(
-        newMessages() > 9 ? "9+" : fmt::format("{}", newMessages()));
-    notificationIcon->setVisible(newMessages() > 0);
-  });
+  messagesButton->addEventListener(
+      NewMessagesEvent(), [messagesButton, messagesLabel, notificationIcon]() {
+        messagesLabel->setText(
+            newMessages() > 9 ? "9+" : fmt::format("{}", newMessages()));
+        notificationIcon->setVisible(newMessages() > 0);
+      });
 
   return messagesButton;
 }
