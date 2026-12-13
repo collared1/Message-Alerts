@@ -8,7 +8,7 @@
 	},
 	"id": "collared.message-alerts",
 	"name": "Message Alerts",
-	"version": "v1.0.0-alpha.2",
+	"version": "v1.0.0-alpha.3",
 	"developer": "collared1",
 	"description": "A mod that alerts you for unread messages",
 	"dependencies": {

@@ -2,4 +2,7 @@
 - First alpha version released!
 
 # v1.0.0-alpha.2
-- Addded a setting to change the rate limit
+- Added a setting to change the rate limit
+
+# v1.0.0-alpha.3
+- Changed the tag from offline to online
