@@ -1,3 +1,4 @@
+#include "Geode/ui/Button.hpp"
 #include "Geode/ui/Label.hpp"
 #include <Geode/Geode.hpp>
 #include <arc/future/Future.hpp>
@@ -8,8 +9,6 @@ using namespace geode::prelude;
 #include <Geode/binding/GJAccountManager.hpp>
 #include <Geode/binding/GJMessageThread.hpp>
 #include <Geode/binding/MessageThreadsPage.hpp>
-#include <Geode/binding/ThreadMessageDelegate.hpp>
-#include <Geode/binding/ThreadViewPopup.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/PauseLayer.hpp>
 #include <Geode/ui/BasedButtonSprite.hpp>
@@ -17,7 +16,10 @@ using namespace geode::prelude;
 #include <Geode/utils/web.hpp>
 #include <arc/time/Sleep.hpp>
 
-int newMessages = 0;
+static auto &newMessages() {
+  static int newMessages{};
+  return newMessages;
+}
 
 struct NewMessagesEvent : Event<NewMessagesEvent, void()> {
   using Event::Event;
@@ -60,14 +62,11 @@ $execute {
                           body);
         continue;
       }
-      geode::log::info("Recieved request content: {}", body);
-      geode::log::info("Parts: {}", parts);
       for (auto i = 0; i + 1 < parts.size(); i += 2) {
         // geode::log::info("Key: {}", parts[i]);
         if (parts[i] == "38") {
           auto messageCount = numFromString<int>(parts[i + 1]).unwrapOr(0);
-          geode::log::info("New messages: {}", messageCount);
-          newMessages = messageCount;
+          newMessages() = messageCount;
           NewMessagesEvent().send();
         }
       }
@@ -76,19 +75,18 @@ $execute {
   });
 }
 
-auto showMessagesPage() {
+static auto showMessagesPage() {
   auto messagesPage = MessageThreadsPage::create();
   messagesPage->show();
   return messagesPage;
 }
 
-auto buildMessagesButton(auto size, auto iconSize) {
+static auto buildMessagesButton(CircleBaseSize size, double iconSize) {
   auto messagesButtonSprite = CircleButtonSprite::createWithSprite(
       "message-icon.png"_spr, 0.85f, CircleBaseColor::Gray, size);
 
-  auto messagesButton = CCMenuItemExt::createSpriteExtra(
-      messagesButtonSprite,
-      [](CCMenuItemSpriteExtra *) { showMessagesPage(); });
+  auto messagesButton = geode::Button::createWithNode(
+      messagesButtonSprite, [](Button *) { showMessagesPage(); });
   messagesButton->setID("messages-button"_spr);
 
   auto notificationIcon = CCSprite::create("notification-circle.png"_spr);
@@ -96,10 +94,10 @@ auto buildMessagesButton(auto size, auto iconSize) {
   notificationIcon->setPosition(messagesButton->getContentSize());
   notificationIcon->setScale(iconSize);
   notificationIcon->setID("notification-icon"_spr);
-  notificationIcon->setVisible(newMessages > 0);
+  notificationIcon->setVisible(newMessages() > 0);
 
   auto newMessagesContent =
-      newMessages > 9 ? "9+" : fmt::format("{}", newMessages);
+      newMessages() > 9 ? "9+" : fmt::format("{}", newMessages());
   auto messagesLabel = geode::Label::create(newMessagesContent, "bigFont.fnt");
   messagesLabel->setPosition(notificationIcon->getContentSize() / 2);
   messagesLabel->setScale(5);
@@ -108,12 +106,11 @@ auto buildMessagesButton(auto size, auto iconSize) {
   notificationIcon->addChild(messagesLabel);
   messagesButton->addChild(notificationIcon);
 
-  messagesButton->addEventListener(
-      NewMessagesEvent(), [messagesButton, messagesLabel, notificationIcon]() {
-        messagesLabel->setText(
-            newMessages > 9 ? "9+" : fmt::format("{}", newMessages));
-        notificationIcon->setVisible(newMessages > 0);
-      });
+  messagesButton->addEventListener(NewMessagesEvent(), [=]() {
+    messagesLabel->setText(
+        newMessages() > 9 ? "9+" : fmt::format("{}", newMessages()));
+    notificationIcon->setVisible(newMessages() > 0);
+  });
 
   return messagesButton;
 }
@@ -124,7 +121,7 @@ class $modify(NewMenuLayer, MenuLayer) {
       return false;
     }
     auto messagesButton = buildMessagesButton(CircleBaseSize::Small, 0.06);
-    auto sideButtons = this->querySelector("right-side-menu");
+    auto sideButtons = this->getChildByIDRecursive("right-side-menu");
     sideButtons->addChild(messagesButton);
     sideButtons->updateLayout();
     return true;
@@ -136,7 +133,7 @@ class $modify(NewPauseLayer, PauseLayer) {
     PauseLayer::customSetup();
 
     auto messagesButton = buildMessagesButton(CircleBaseSize::Tiny, 0.04);
-    auto rightButtonMenu = this->querySelector("right-button-menu");
+    auto rightButtonMenu = this->getChildByIDRecursive("right-button-menu");
     rightButtonMenu->addChild(messagesButton);
     rightButtonMenu->updateLayout();
   }

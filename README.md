@@ -6,5 +6,6 @@ This mod adds a button on the main menu and pause menu that tells you when you h
 When you have unread messages, a red notificaiton icon will spawn on the button that tells you how many unread messages you have.
 
 # Credits
-**@nautilus1235** - Beta Tester <br>
-**@widriper** - Beta Tester
+**@nautilus1235** - Beta Tester  
+**@widriper** - Beta Tester  
+**@nwo5** - Code Reviewer

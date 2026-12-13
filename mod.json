@@ -16,8 +16,7 @@
 	},
 	"resources": {
 		"sprites": [
-			"resources/message-icon.png",
-			"resources/notification-circle.png"
+			"resources/*.png"
 		]
 	},
 	"tags": [

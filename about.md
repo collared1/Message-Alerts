@@ -5,4 +5,5 @@ When you have unread messages, a red notificaiton icon will spawn on the button 
 
 # Credits
 **@nautilus1235** - Beta Tester  
-**@widriper** - Beta Tester
+**@widriper** - Beta Tester  
+**@nwo5** - Code Reviewer
