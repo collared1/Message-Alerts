@@ -1,0 +1,31 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "collared.message-alerts",
+	"name": "Message Alerts",
+	"version": "v1.0.0-alpha.1",
+	"developer": "collared",
+	"description": "A mod that alerts you for unread messages",
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	},
+	"resources": {
+		"sprites": [
+			"resources/message-icon.png",
+			"resources/notification-circle.png"
+		]
+	},
+	"tags": [
+		"enhancement",
+		"offline",
+		"utility"
+	],
+	"issues": {
+		"info": "DM c0llared_ on discord."
+	}
+}
