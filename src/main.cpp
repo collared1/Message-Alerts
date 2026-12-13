@@ -1,6 +1,5 @@
 #include "Geode/ui/Label.hpp"
 #include <Geode/Geode.hpp>
-#include <Geode/binding_arm/ThreadMessageDelegate.hpp>
 #include <asp/time/Duration.hpp>
 
 using namespace geode::prelude;
@@ -8,6 +7,7 @@ using namespace geode::prelude;
 #include <Geode/binding/GJAccountManager.hpp>
 #include <Geode/binding/GJMessageThread.hpp>
 #include <Geode/binding/MessageThreadsPage.hpp>
+#include <Geode/binding/ThreadMessageDelegate.hpp>
 #include <Geode/binding/ThreadViewPopup.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/PauseLayer.hpp>
