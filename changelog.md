@@ -6,3 +6,6 @@
 
 # v1.0.0-alpha.3
 - Changed the tag from offline to online
+
+# v1.0.0-alpha.4
+- Fixed a typo in the about page
